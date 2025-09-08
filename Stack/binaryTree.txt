@@ -1,0 +1,267 @@
+class Node
+{
+    constructor(data)
+    {
+        this.val = data;
+        this.right = null;
+        this.left = null;
+    }
+}
+
+class BST
+{
+    constructor()
+    {
+        this.root = null;
+    }
+    
+    insert(element)
+    {
+        if(this.isEmpty(this.root))
+        {
+            this.root = new Node(element);
+        }
+        else
+        {
+            this.insertNode(this.root,element);
+        }
+    }
+    
+    insertNode(root,element)
+    {
+        if(root.val > element)
+        {
+            if(root.left == null)
+            {
+                root.left = new Node(element);
+            }
+            else
+            {
+                this.insertNode(root.left, element);
+            }
+        }
+        else
+        {
+            if(root.right == null)
+            {
+                root.right = new Node(element);
+            }
+            else
+            {
+                this.insertNode(root.right, element);
+            }
+        }
+    }
+    
+    search(root,element)
+    {
+        
+        if(!root)
+        {
+            return(false);
+        }
+        else
+        {
+            if(root.val == element)
+            {
+                return(true);
+            }
+            else if(root.val > element)
+            {
+                return(this.search(root.left, element));
+            }
+            else
+            {
+                return(this.search(root.right, element));
+            }
+            
+        }
+    }
+    
+    postOrder(root)
+    {
+        if(!this.isEmpty(root))
+        {
+            
+            this.postOrder(root.left);
+            this.postOrder(root.right);
+            console.log(root.val);
+            
+        }
+    }
+    
+    preOrder(root)
+    {
+        if(!this.isEmpty(root))
+        {
+            
+            console.log(root.val);
+            this.preOrder(root.left);
+            this.preOrder(root.right);
+        }
+    }
+    
+    inOrder(root)
+    {
+        if(!this.isEmpty(root))
+        {
+            this.inOrder(root.left);
+            console.log(root.val);
+            this.inOrder(root.right);
+        }
+    }
+    
+    BFS()
+    {
+    
+        if(this.isEmpty(this.root))
+        {
+            console.log("You got no elements to show");
+            return; 
+        }
+        
+        let queue = [];
+        queue.push(this.root);
+        
+        while(queue.length)
+        {
+          let current = queue.shift();
+          console.log(current.val);
+          if(current.left)
+          {
+              queue.push(current.left);
+          }
+          
+          if(current.right)
+          {
+              queue.push(current.right);
+          }
+            
+        }
+      
+    }
+    
+    
+    min(root)
+    {
+        if(root)
+        {
+           if(!root.left)
+           {
+               return(root.val);
+           }
+           else
+           {
+               return(this.min(root.left));
+           }
+        }
+    }
+    
+    max(root)
+    {
+        if(root)
+        {
+           if(!root.right)
+           {
+               
+               return(root.val);
+           }
+           else
+           {
+               return(this.max(root.right));
+           }
+        }
+    }
+    
+    deleteNode(root, element)
+    {
+        if(!root)
+        {
+            return root;
+        }
+        else
+        {
+            if(element < root.val)
+            {
+                root.left = this.deleteNode(root.left, element);   
+            }
+            else if(element > root.val)
+            {
+                root.right = this.deleteNode(root.right, element);   
+            }
+            else{
+                if(!root.left && !root.right)
+                {
+                    return null;
+                }
+                root.val = this.min(root.right);
+                root.right = this.deleteNode(root.right, root.val);
+            }
+            
+        }
+    }
+    
+    isEmpty(root)
+    {
+        return(root == null);
+    }
+}
+const bst = new BST();
+bst.insert(10);
+bst.insert(5);
+bst.insert(15);
+bst.insert(3);
+bst.insert(7);
+// console.log(bst.root.right);
+// console.log((bst.search(bst.root,17)));
+
+// console.log('\nPre order:-');
+// bst.preOrder(bst.root);
+// console.log('\nPost Order:-');
+// bst.postOrder(bst.root);
+// console.log('\nIn Order:-');
+// bst.inOrder(bst.root);
+
+console.log('BFS:-');
+bst.BFS();
+
+bst.deleteNode(bst.root, 10);
+console.log(bst);
+
+console.log('BFS:-');
+bst.BFS();
+
+// console.log("\nMininmum Value:-");
+// console.log(bst.min(bst.root));
+
+// console.log("\nMaximum Value:-");
+// console.log(bst.max(bst.root));
+
+// let arr = [null];
+// console.log(arr.length)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

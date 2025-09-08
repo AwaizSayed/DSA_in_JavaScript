@@ -1,0 +1,137 @@
+//Hash
+class Hash
+{
+    constructor(size)
+    {
+        this.table = new Array(size);
+        this.size = size;
+    }
+    
+    hash(key)
+    {
+        let total = 0;
+        for(let i of key)
+        {
+            total += key.charCodeAt(i);
+        }
+        return((total%this.size));
+    }
+    
+    setValue(key,value)
+    {
+        let index = this.hash(key);
+        const bucket = this.table[index];
+        if(!bucket)
+        {
+            this.table[index] = [[key,value]];
+        }
+        else
+        {
+            const sameKeyItem = bucket.find(item => item[0] === key);
+            if(sameKeyItem)
+            {
+                sameKeyItem[1] = value;
+            }
+            else
+            {
+                this.table[index].push([key,value])
+            }
+            
+        }
+        // this.table[index] = value;
+    }
+    
+    getValue(key)
+    {
+        let index = this.hash(key);
+        const bucket = this.table[index];
+        if(bucket)
+        {
+            
+            const sameKeyItem = bucket.find(item => item[0]===key);
+            
+            if(sameKeyItem)
+            {
+                return(sameKeyItem[1]);
+            }
+            else
+            {
+                return undefined;
+            }
+        }
+        // return(this.table[index]);
+    }
+    
+    remove(key)
+    {
+        let index = this.hash(key);
+        const bucket = this.table[index];
+        if(bucket)
+        {
+            const sameKeyItem = bucket.find(item => item[0]===key);
+            if(sameKeyItem)
+            {
+                bucket.splice(bucket.indexOf(sameKeyItem),1);
+            }
+            
+        }
+        // this.table[index] = undefined;
+    }
+    
+    display()
+    {
+        for(let i in this.table)
+        {
+            if(this.table[i])
+            {
+                console.log(i+": "+this.table[i]);
+            }
+        }
+    }
+    
+}
+
+const hash = new Hash(20);
+hash.setValue("name", "Awaiz");
+hash.setValue("city", "Mumbai");
+hash.setValue("roll_no.", "16010123813");
+hash.setValue("country", "India");
+hash.setValue("college", "K.J Somaiya");
+hash.display();
+console.log('');
+console.log(hash.getValue("roll_no."));
+hash.remove("roll_no.");
+hash.setValue("country", "America");
+console.log('');
+hash.display();
+
+hash.remove("name");
+console.log('');
+hash.display();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

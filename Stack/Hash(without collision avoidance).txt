@@ -1,0 +1,90 @@
+//Hash
+
+class Hash
+{
+    constructor(size)
+    {
+        this.table = new Array(size);
+        this.size = size;
+    }
+    
+    hash(key)
+    {
+        let total = 0;
+        for(let i = 0; i<key.length; i++)
+        {
+            total += key.charCodeAt(i);    
+        }
+        return(total%this.size);
+    }
+    
+    setValue(key, value)
+    {
+        let index = this.hash(key);
+        this.table[index] = value;
+    }
+    
+    getValue(key)
+    {
+        let index = this.hash(key);
+        return(this.table[index]);
+    }
+    
+    remove(key)
+    {
+        let index = this.hash(key);
+        this.table[index] = undefined;
+    }
+    
+    display()
+    {
+        for(let i in this.table)
+        {
+            if(i)
+            {
+                console.log(i+': '+this.table[i]);
+            }
+        }
+    }
+    
+}
+
+const hash = new Hash(50);
+hash.setValue('Name','Awaiz');
+hash.setValue('age','20');
+hash.setValue('country','India');
+hash.setValue('city','Mumbai');
+hash.setValue('college','Somaiya');
+hash.display();
+
+console.log(hash.getValue('college'));
+hash.remove('college');
+hash.display();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

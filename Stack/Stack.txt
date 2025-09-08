@@ -1,0 +1,107 @@
+class Stack
+{
+    constructor()
+    {
+        this.stack = [];
+    }
+    
+    push(element)
+    {
+        this.stack.push(element);
+        return("Pushed Element: "+element);
+    }
+    
+    pop()
+    {
+        if(this.isEmpty())
+        {
+           return("Stack is empty"); 
+        }
+        
+        return("Popped: "+' '+this.stack.pop())
+        
+    }
+    
+    isEmpty()
+    {
+        return(this.stack.length == 0);
+    }
+    
+    peek()
+    {
+        if(this.isEmpty())
+        {
+           return("Stack is empty"); 
+        }
+        
+        return("peek: "+this.stack[(this.size()-1)]);
+    }
+    
+    size()
+    {
+        return this.stack.length;
+    }
+    
+}
+
+const stack = new Stack;
+console.log(stack.push(2));
+console.log(stack.push(3));
+console.log(stack.push(4));
+console.log(stack.push(5));
+console.log(stack.push(6));
+
+console.log(stack.peek());
+
+console.log(stack.pop());
+console.log(stack.peek());
+
+console.log(stack.pop());
+console.log(stack.pop());
+console.log(stack.size());
+console.log(stack.pop());
+console.log(stack.isEmpty());
+console.log(stack.pop());
+console.log(stack.pop());
+
+console.log(stack.peek());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

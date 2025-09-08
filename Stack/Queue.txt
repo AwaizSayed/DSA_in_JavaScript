@@ -1,0 +1,94 @@
+class Queue
+{
+    constructor()
+    {
+        this.queue = [];
+    }
+    
+    enqueue(element)
+    {
+        this.queue.push(element);
+        return(("Enqueued: "+element));
+    }
+    
+    dequeue()
+    {
+       if(this.isEmpty())
+       {
+           return("Queue is empty");
+       }
+       
+       return(("Dequeued: "+this.queue.shift()));
+       
+    }
+    
+    front()
+    {
+        if(this.isEmpty())
+        {
+            return("Queue is empty");
+        }
+        return(this.queue[0]);
+    }
+    
+    isEmpty()
+    {
+        return(this.size() == 0);
+    }
+    
+    size()
+    {
+        return(this.queue.length);
+    }
+    
+}
+
+
+
+queue = new Queue();
+console.log(queue.enqueue(12));
+console.log(queue.enqueue(23));
+console.log(queue.enqueue(145));
+console.log(queue.enqueue(53));
+console.log(queue.enqueue(84));
+
+console.log(queue.front());
+
+console.log(queue.dequeue());
+console.log(queue.dequeue());
+console.log(queue.dequeue());
+
+console.log(queue.front());
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
